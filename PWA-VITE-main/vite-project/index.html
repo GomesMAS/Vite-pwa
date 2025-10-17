@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>IndexedDB Exemplo</title>
+</head>
+<body>
+  <h1>Cadastro de Pessoas</h1>
+
+  <input type="text" id="nome" placeholder="Nome">
+  <input type="number" id="idade" placeholder="Idade">
+  <button id="btnSalvar">Salvar</button>
+  <button id="btnListar">Listar Todos</button>
+
+  <div id="output"></div>
+
+  <script type="module" src="db.js"></script>
+  <script type="module">
+    import { addData, getAll } from './db.js';
+
+    document.getElementById('btnSalvar').addEventListener('click', () => {
+      const nome = document.getElementById('nome').value;
+      const idade = document.getElementById('idade').value;
+      addData(nome, idade);
+      document.getElementById('nome').value = '';
+      document.getElementById('idade').value = '';
+    });
+
+    document.getElementById('btnListar').addEventListener('click', getAll);
+  </script>
+</body>
+</html>
